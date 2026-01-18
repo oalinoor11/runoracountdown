@@ -1,142 +1,409 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Registration Opening Soon</title>
+  <title>Runora • ভাষার টানে ২১ কিলো</title>
 
-  <!-- Google Font -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Poppins', sans-serif;
+    :root{
+      --bg1:#0b1220;
+      --bg2:#0d2a35;
+      --card: rgba(255,255,255,.08);
+      --stroke: rgba(255,255,255,.14);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --accent: #38bdf8;
+      --accent2:#a78bfa;
+      --shadow: 0 18px 60px rgba(0,0,0,.35);
     }
 
-    body {
-      min-height: 100vh;
-      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      text-align: center;
-      padding: 20px;
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+    body{
+      min-height:100vh;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 15% 20%, rgba(56,189,248,.25), transparent 60%),
+        radial-gradient(800px 500px at 85% 30%, rgba(167,139,250,.22), transparent 60%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
     }
 
-    .container {
-      max-width: 600px;
-      width: 100%;
-    }
+    a{ color: inherit; text-decoration:none; }
+    .wrap{ max-width: 1080px; margin: 0 auto; padding: 28px 18px 60px; }
 
-    h1 {
-      font-size: 2.5rem;
-      margin-bottom: 10px;
-    }
-
-    p {
-      opacity: 0.9;
-      margin-bottom: 30px;
-    }
-
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 15px;
-    }
-
-    .box {
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
-      padding: 20px 10px;
+    /* Top Bar */
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px;
+      padding:14px 16px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.05);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
       backdrop-filter: blur(10px);
     }
+    .brand{ display:flex; align-items:center; gap:12px; min-width: 240px; }
+    .brand img{ height:42px; width:auto; object-fit:contain; }
+    .brand .name{ line-height:1.1; }
+    .brand .name b{ font-size: 1.15rem; display:block; }
+    .brand .name span{ font-size:.85rem; color:var(--muted); }
 
-    .box h2 {
-      font-size: 2rem;
-      font-weight: 700;
+    .cta{
+      display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .btn{
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding:10px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      transition:.2s ease;
+      cursor:pointer;
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.10); }
+    .btn.primary{
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:#071018;
     }
 
-    .box span {
-      font-size: 0.8rem;
-      opacity: 0.8;
+    /* Hero */
+    .hero{
+      margin-top: 22px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items: stretch;
     }
 
-    footer {
-      margin-top: 30px;
-      font-size: 0.85rem;
-      opacity: 0.7;
+    .card{
+      border:1px solid var(--stroke);
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      padding: 22px;
     }
 
-    @media (max-width: 480px) {
-      h1 {
-        font-size: 2rem;
-      }
-      .countdown {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    .headline{
+      font-size: clamp(1.6rem, 2.8vw, 2.6rem);
+      letter-spacing: .2px;
+      margin-bottom: 10px;
+    }
+    .sub{
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .chips{
+      display:flex; gap:10px; flex-wrap:wrap; margin-top: 12px;
+    }
+    .chip{
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      padding:8px 10px;
+      border-radius: 999px;
+      font-size: .9rem;
+      color: var(--text);
+      display:inline-flex; align-items:center; gap:8px;
+    }
+
+    /* Countdown */
+    .countTitle{
+      display:flex; justify-content:space-between; align-items:flex-end;
+      gap:10px; flex-wrap:wrap;
+      margin-bottom: 10px;
+    }
+    .countTitle b{ font-size: 1.05rem; }
+    .countTitle span{ color: var(--muted); font-size: .9rem; }
+
+    .countdown{
+      margin-top: 12px;
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .box{
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align:center;
+    }
+    .box h2{ font-size: 1.8rem; font-weight: 800; }
+    .box small{ display:block; margin-top: 2px; color: var(--muted); font-size:.8rem; }
+
+    /* Sections */
+    .section{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .imgCard{
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.05);
+      border-radius: 16px;
+      overflow:hidden;
+    }
+    .imgCard img{
+      width:100%;
+      height: 210px;
+      object-fit: cover;
+      display:block;
+    }
+    .imgCard .cap{
+      padding: 10px 12px;
+      font-weight: 600;
+      color: var(--text);
+      font-size: .95rem;
+    }
+
+    /* Sponsors */
+    .sponsors{
+      margin-top: 18px;
+    }
+    .sponsorRow{
+      display:flex; gap:14px; flex-wrap:wrap; align-items:center;
+      margin-top: 14px;
+    }
+    .sLogo{
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.05);
+    }
+    .note{
+      margin-top: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: .95rem;
+    }
+
+    footer{
+      margin-top: 26px;
+      text-align:center;
+      color: rgba(255,255,255,.55);
+      font-size: .85rem;
+      padding: 10px 0 0;
+    }
+
+    @media (max-width: 920px){
+      .hero{ grid-template-columns: 1fr; }
+      .section{ grid-template-columns: 1fr; }
+      .grid3{ grid-template-columns: 1fr; }
+      .imgCard img{ height: 240px; }
     }
   </style>
 </head>
+
 <body>
+<div class="wrap">
 
-  <div class="container">
-    <h1>🚀 Registration Opening Soon</h1>
-    <p>We are launching registrations on <strong>25 January</strong>. Stay tuned!</p>
-
-    <div class="countdown">
-      <div class="box">
-        <h2 id="days">0</h2>
-        <span>Days</span>
-      </div>
-      <div class="box">
-        <h2 id="hours">0</h2>
-        <span>Hours</span>
-      </div>
-      <div class="box">
-        <h2 id="minutes">0</h2>
-        <span>Minutes</span>
-      </div>
-      <div class="box">
-        <h2 id="seconds">0</h2>
-        <span>Seconds</span>
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="brand">
+      <!-- Replace with your real logo -->
+      <img src="assets/runora-logo.png" alt="Runora Logo" />
+      <div class="name">
+        <b>Runora</b>
+        <span>Official Event Landing</span>
       </div>
     </div>
 
-    <footer>
-      © 2026 • All rights reserved
-    </footer>
+    <div class="cta">
+      <a class="btn" href="#sponsors">🤝 Sponsors</a>
+      <a class="btn primary" href="#countdown">⏳ Registration Countdown</a>
+    </div>
   </div>
 
-  <script>
-    // 🔴 CHANGE ONLY THIS DATE IF NEEDED
-    const targetDate = new Date("January 25, 2026 00:00:00").getTime();
+  <!-- Hero -->
+  <div class="hero">
+    <div class="card">
+      <div class="headline">ভাষার টানে ২১ কিলো</div>
+      <div class="sub">
+        Runora presents our most important upcoming event.
+        Join the movement, celebrate language, and run with purpose.
+      </div>
 
-    const timer = setInterval(() => {
-      const now = new Date().getTime();
-      const diff = targetDate - now;
+      <div class="chips">
+        <div class="chip">📅 <b>11 Feb – 28 Feb, 2026</b></div>
+        <div class="chip">🏃‍♂️ <b>21 KM Challenge</b></div>
+        <div class="chip">🎖️ <b>T-shirt + Medal</b></div>
+      </div>
 
-      if (diff <= 0) {
-        clearInterval(timer);
-        document.querySelector(".countdown").innerHTML =
-          "<h2>🎉 Registration is Live!</h2>";
-        return;
-      }
+      <p class="note" style="margin-top:14px;">
+        Registration opens on <b>25 January 2026</b>. Get ready!
+      </p>
+    </div>
 
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
+    <!-- Countdown Card -->
+    <div class="card" id="countdown">
+      <div class="countTitle">
+        <b>Registration Starts In</b>
+        <span>Opens: 25 Jan, 2026 • 12:00 AM</span>
+      </div>
 
-      document.getElementById("days").innerText = days;
-      document.getElementById("hours").innerText = hours;
-      document.getElementById("minutes").innerText = minutes;
-      document.getElementById("seconds").innerText = seconds;
-    }, 1000);
-  </script>
+      <div class="countdown" id="timer">
+        <div class="box">
+          <h2 id="days">0</h2>
+          <small>Days</small>
+        </div>
+        <div class="box">
+          <h2 id="hours">0</h2>
+          <small>Hours</small>
+        </div>
+        <div class="box">
+          <h2 id="minutes">0</h2>
+          <small>Minutes</small>
+        </div>
+        <div class="box">
+          <h2 id="seconds">0</h2>
+          <small>Seconds</small>
+        </div>
+      </div>
 
+      <p class="note" id="liveText" style="margin-top:12px;"></p>
+
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn primary" href="#kit">🎽 View T-shirt & Medal</a>
+        <a class="btn" href="#sponsor-contact">📩 Become a Sponsor</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kit / Gallery -->
+  <div class="section" id="kit">
+    <div class="card">
+      <b style="font-size:1.1rem;">Event Kit Preview</b>
+      <p class="note">
+        Add your official kit photos here. This section helps participants feel excited and trust the event quality.
+      </p>
+
+      <div class="grid3">
+        <div class="imgCard">
+          <img src="assets/tshirt.jpg" alt="Runora Event T-shirt">
+          <div class="cap">Official T-shirt</div>
+        </div>
+
+        <div class="imgCard">
+          <img src="assets/medal.jpg" alt="Runora Event Medal">
+          <div class="cap">Finisher Medal</div>
+        </div>
+
+        <!-- Optional: you can keep this as a 3rd image (certificate/bib/route map) -->
+        <div class="imgCard">
+          <img src="assets/tshirt.jpg" alt="More Event Preview">
+          <div class="cap">More Preview (Optional)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <b style="font-size:1.1rem;">Event Dates</b>
+      <p class="note">
+        📅 <b>11 Feb – 28 Feb, 2026</b><br/>
+        This is the main event window for “ভাষার টানে ২১ কিলো”.
+      </p>
+
+      <div class="chips" style="margin-top:12px;">
+        <div class="chip">✅ Participation</div>
+        <div class="chip">📦 Kit Delivery</div>
+        <div class="chip">🏁 Finish & Reward</div>
+      </div>
+
+      <p class="note" style="margin-top:14px;">
+        You can later add: location, rules, how to join, and prize info here.
+      </p>
+    </div>
+  </div>
+
+  <!-- Sponsors -->
+  <div class="card sponsors" id="sponsors">
+    <b style="font-size:1.1rem;">Our Sponsors</b>
+    <p class="note">
+      Proudly supported by our amazing partners.
+    </p>
+
+    <div class="sponsorRow">
+      <!-- Replace with your sponsor logos -->
+      <img class="sLogo" src="assets/sponsor-1.png" alt="Sponsor 1">
+      <img class="sLogo" src="assets/sponsor-2.png" alt="Sponsor 2">
+    </div>
+
+    <!-- Sponsor Contact -->
+    <div id="sponsor-contact" style="margin-top:18px;">
+      <b style="font-size:1.05rem;">Want to Sponsor?</b>
+      <p class="note">
+        Contact us for sponsorship packages and brand placements:
+        <br/><br/>
+        📩 Email: <a href="mailto:sponsor@runora.com"><b>sponsor@runora.com</b></a><br/>
+        📞 Phone/WhatsApp: <a href="tel:+8801339560594"><b>+8801339560594</b></a>
+      </p>
+
+      <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn primary" href="mailto:sponsor@runora.com">Email Sponsor Team</a>
+        <a class="btn" href="https://wa.me/8801339560594" target="_blank" rel="noreferrer">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 • Runora • All rights reserved
+  </footer>
+
+</div>
+
+<script>
+  // Countdown to registration opening
+  const targetDate = new Date("January 25, 2026 00:00:00").getTime();
+
+  const daysEl = document.getElementById("days");
+  const hoursEl = document.getElementById("hours");
+  const minutesEl = document.getElementById("minutes");
+  const secondsEl = document.getElementById("seconds");
+  const liveText = document.getElementById("liveText");
+  const timerEl = document.getElementById("timer");
+
+  const timer = setInterval(() => {
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+
+    if (diff <= 0) {
+      clearInterval(timer);
+      timerEl.innerHTML = "<div style='grid-column:1/-1; font-size:1.4rem; font-weight:800;'>🎉 Registration is Live!</div>";
+      liveText.innerHTML = "Go ahead — registrations are now open.";
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    daysEl.innerText = days;
+    hoursEl.innerText = hours;
+    minutesEl.innerText = minutes;
+    secondsEl.innerText = seconds;
+
+    liveText.innerHTML = "We’re getting ready. Registration opens soon. 🔥";
+  }, 1000);
+</script>
 </body>
 </html>
