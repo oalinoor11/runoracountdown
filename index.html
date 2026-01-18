@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registration Opening Soon</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      opacity: 0.9;
+      margin-bottom: 30px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 20px 10px;
+      backdrop-filter: blur(10px);
+    }
+
+    .box h2 {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .box span {
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 0.85rem;
+      opacity: 0.7;
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 2rem;
+      }
+      .countdown {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🚀 Registration Opening Soon</h1>
+    <p>We are launching registrations on <strong>25 January</strong>. Stay tuned!</p>
+
+    <div class="countdown">
+      <div class="box">
+        <h2 id="days">0</h2>
+        <span>Days</span>
+      </div>
+      <div class="box">
+        <h2 id="hours">0</h2>
+        <span>Hours</span>
+      </div>
+      <div class="box">
+        <h2 id="minutes">0</h2>
+        <span>Minutes</span>
+      </div>
+      <div class="box">
+        <h2 id="seconds">0</h2>
+        <span>Seconds</span>
+      </div>
+    </div>
+
+    <footer>
+      © 2026 • All rights reserved
+    </footer>
+  </div>
+
+  <script>
+    // 🔴 CHANGE ONLY THIS DATE IF NEEDED
+    const targetDate = new Date("January 25, 2026 00:00:00").getTime();
+
+    const timer = setInterval(() => {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        clearInterval(timer);
+        document.querySelector(".countdown").innerHTML =
+          "<h2>🎉 Registration is Live!</h2>";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").innerText = days;
+      document.getElementById("hours").innerText = hours;
+      document.getElementById("minutes").innerText = minutes;
+      document.getElementById("seconds").innerText = seconds;
+    }, 1000);
+  </script>
+
+</body>
+</html>
