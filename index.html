@@ -211,7 +211,8 @@
 
 <script>
   // Countdown to registration opening
-  const targetDate = new Date("January 25, 2026 00:00:00").getTime();
+  // ✅ Extended by 14 hours (was 00:00:00, now 14:00:00)
+  const targetDate = new Date("January 25, 2026 14:00:00").getTime();
 
   const daysEl = document.getElementById("days");
   const hoursEl = document.getElementById("hours");
